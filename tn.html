@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Store Cambodia</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+/* LOGIN */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(45deg,#2196F3,#00BCD4);
+}
+
+.login-box{
+background:white;
+padding:30px;
+width:330px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+.login-box h2{
+margin-bottom:20px;
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid gray;
+border-radius:5px;
+}
+
+.login-box button{
+width:100%;
+padding:10px;
+background:#2196F3;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+font-size:18px;
+}
+
+.login-box button:hover{
+background:blue;
+}
+
+/* HOME */
+
+#home{
+display:none;
+}
+
+header{
+background:#2196F3;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+header h1{
+font-size:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-size:18px;
+}
+
+.banner{
+height:250px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1200") center;
+background-size:cover;
+color:white;
+font-size:40px;
+font-weight:bold;
+text-shadow:2px 2px 5px black;
+}
+
+.books{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 5px gray;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:10px;
+text-align:center;
+}
+
+.price{
+color:red;
+font-size:20px;
+margin:8px;
+}
+
+.smallBtn{
+padding:8px 12px;
+background:#2196F3;
+color:white;
+border:none;
+cursor:pointer;
+margin:3px;
+border-radius:5px;
+}
+
+.smallBtn:hover{
+background:blue;
+}
+
+/* Modal */
+
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:20px;
+border-radius:10px;
+width:350px;
+text-align:center;
+}
+
+.modal-content img{
+width:100%;
+height:350px;
+object-fit:cover;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<input type="email" id="email"
+placeholder="Enter Email">
+
+<input type="password"
+id="password"
+placeholder="Enter Password">
+
+<button onclick="login()">
+Login
+</button>
+
+</div>
+
+</div>
+
+<!-- HOME -->
+
+<div id="home">
+
+<header>
+
+<h1>Book Store Cambodia</h1>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#">Books</a>
+
+<a href="#">Contact</a>
+
+</nav>
+
+</header>
+
+<div class="banner">
+
+Welcome To Book Store
+
+</div>
+
+<section class="books">
+
+<!-- Book 1 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600">
+<div class="card-content">
+<h3>Programming Book</h3>
+<p class="price">$15</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 2 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600">
+<div class="card-content">
+<h3>Math Book</h3>
+<p class="price">$12</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 3 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600">
+<div class="card-content">
+<h3>Science Book</h3>
+<p class="price">$18</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 4 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?w=600">
+<div class="card-content">
+<h3>English Book</h3>
+<p class="price">$10</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 5 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600">
+<div class="card-content">
+<h3>Chemistry Book</h3>
+<p class="price">$20</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 6 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511108690759-009324a90311?w=600">
+<div class="card-content">
+<h3>Physics Book</h3>
+<p class="price">$14</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 7 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=600">
+<div class="card-content">
+<h3>History Book</h3>
+<p class="price">$13</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 8 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600">
+<div class="card-content">
+<h3>Geography Book</h3>
+<p class="price">$16</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 9 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600">
+<div class="card-content">
+<h3>Biology Book</h3>
+<p class="price">$17</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+<!-- Book 10 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516972810927-80185027ca84?w=600">
+<div class="card-content">
+<h3>Computer Book</h3>
+<p class="price">$22</p>
+<button class="smallBtn" onclick="openModal(this)">View Details</button>
+</div>
+</div>
+
+</section>
+
+<!-- VIEW DETAILS MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <img id="bigImage">
+
+        <h2 id="bookTitle"></h2>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Contact Us</h2>
+
+<p>📞 Phone: 012 345 678</p>
+
+<p>📍 Location: Phnom Penh, Cambodia</p>
+
+<p>© 2026 Book Store Cambodia</p>
+
+</footer>
+
+</div>
+
+<script>
+
+function login(){
+
+let email=document.getElementById("email").value;
+
+let password=document.getElementById("password").value;
+
+let pattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(pattern.test(email) && password!=""){
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("home").style.display="block";
+
+}
+
+else{
+
+alert("Please enter a valid Email and Password");
+
+}
+
+}
+
+function openModal(btn){
+
+let card=btn.parentElement.parentElement;
+
+let img=card.querySelector("img").src;
+
+let title=card.querySelector("h3").innerText;
+
+document.getElementById("bigImage").src=img;
+
+document.getElementById("bookTitle").innerHTML=title;
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
